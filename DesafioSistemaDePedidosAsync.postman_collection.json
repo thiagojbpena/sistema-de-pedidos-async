@@ -1,0 +1,225 @@
+{
+	"info": {
+		"_postman_id": "03766e4f-bd3b-41a0-8bbd-cd9d23285fc8",
+		"name": "Desafio Sistema de Pedidos Async",
+		"schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+		"_exporter_id": "31589884"
+	},
+	"item": [
+		{
+			"name": "Criar Pedido",
+			"request": {
+				"method": "POST",
+				"header": [],
+				"body": {
+					"mode": "raw",
+					"raw": "{\n    \"clienteId\": \"Thiago\",\n    \"itens\": [\n        {\n            \"nome\": \"Panela\",\n            \"quantidade\": 1,\n            \"precoUnitario\": 23.50\n        },\n        {\n            \"nome\": \"Chocolate\",\n            \"quantidade\": 3,\n            \"precoUnitario\": 8.10\n        }\n    ]\n}",
+					"options": {
+						"raw": {
+							"language": "json"
+						}
+					}
+				},
+				"url": {
+					"raw": "http://localhost:8080/pedidos",
+					"protocol": "http",
+					"host": [
+						"localhost"
+					],
+					"port": "8080",
+					"path": [
+						"pedidos"
+					]
+				}
+			},
+			"response": [
+				{
+					"name": "Criar Pedido",
+					"originalRequest": {
+						"method": "POST",
+						"header": [],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n    \"clienteId\": \"Carlos\",\n    \"itens\": [\n        {\n            \"nome\": \"Panela\",\n            \"quantidade\": 1,\n            \"precoUnitario\": 23.50\n        },\n        {\n            \"nome\": \"Chocolate\",\n            \"quantidade\": 3,\n            \"precoUnitario\": 8.10\n        }\n    ]\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "http://localhost:8080/pedidos",
+							"protocol": "http",
+							"host": [
+								"localhost"
+							],
+							"port": "8080",
+							"path": [
+								"pedidos"
+							]
+						}
+					},
+					"status": "OK",
+					"code": 200,
+					"_postman_previewlanguage": "plain",
+					"header": [
+						{
+							"key": "Content-Type",
+							"value": "text/plain;charset=UTF-8"
+						},
+						{
+							"key": "Content-Length",
+							"value": "69"
+						},
+						{
+							"key": "Date",
+							"value": "Wed, 03 Sep 2025 20:27:04 GMT"
+						},
+						{
+							"key": "Keep-Alive",
+							"value": "timeout=60"
+						},
+						{
+							"key": "Connection",
+							"value": "keep-alive"
+						}
+					],
+					"cookie": [],
+					"body": "Pedido com id 2a4b1f12-28b6-4e32-9e01-289217d1730c criado com sucesso"
+				}
+			]
+		},
+		{
+			"name": "Consultar Pedidos",
+			"request": {
+				"method": "GET",
+				"header": [],
+				"url": {
+					"raw": "http://localhost:8080/pedidos",
+					"protocol": "http",
+					"host": [
+						"localhost"
+					],
+					"port": "8080",
+					"path": [
+						"pedidos"
+					]
+				}
+			},
+			"response": [
+				{
+					"name": "Consultar Pedidos",
+					"originalRequest": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "http://localhost:8080/pedidos",
+							"protocol": "http",
+							"host": [
+								"localhost"
+							],
+							"port": "8080",
+							"path": [
+								"pedidos"
+							]
+						}
+					},
+					"status": "OK",
+					"code": 200,
+					"_postman_previewlanguage": "json",
+					"header": [
+						{
+							"key": "Content-Type",
+							"value": "application/json"
+						},
+						{
+							"key": "Transfer-Encoding",
+							"value": "chunked"
+						},
+						{
+							"key": "Date",
+							"value": "Wed, 03 Sep 2025 20:27:29 GMT"
+						},
+						{
+							"key": "Keep-Alive",
+							"value": "timeout=60"
+						},
+						{
+							"key": "Connection",
+							"value": "keep-alive"
+						}
+					],
+					"cookie": [],
+					"body": "[\n    {\n        \"id\": \"2a4b1f12-28b6-4e32-9e01-289217d1730c\",\n        \"clienteId\": \"Thiago\",\n        \"itens\": [\n            {\n                \"nome\": \"Panela\",\n                \"quantidade\": 1,\n                \"precoUnitario\": 23.5\n            },\n            {\n                \"nome\": \"Chocolate\",\n                \"quantidade\": 3,\n                \"precoUnitario\": 8.1\n            }\n        ],\n        \"status\": \"PROCESSADO\",\n        \"createdAt\": \"2025-09-03T20:27:04.283172098\",\n        \"updatedAt\": \"2025-09-03T20:27:14.50612296\",\n        \"valorTotal\": 47.8\n    },\n    {\n        \"id\": \"4c76495f-81c6-4c23-bdf0-0f5b46de3a1e\",\n        \"clienteId\": \"Carlos\",\n        \"itens\": [\n            {\n                \"nome\": \"Panela\",\n                \"quantidade\": 1,\n                \"precoUnitario\": 23.5\n            },\n            {\n                \"nome\": \"Chocolate\",\n                \"quantidade\": 3,\n                \"precoUnitario\": 8.1\n            }\n        ],\n        \"status\": \"PENDENTE\",\n        \"createdAt\": \"2025-09-03T20:27:25.947747325\",\n        \"updatedAt\": \"2025-09-03T20:27:25.947747325\",\n        \"valorTotal\": 47.8\n    }\n]"
+				}
+			]
+		},
+		{
+			"name": "Consultar Status de Pedido",
+			"request": {
+				"method": "GET",
+				"header": [],
+				"url": {
+					"raw": "http://localhost:8080/pedidos/2a4b1f12-28b6-4e32-9e01-289217d1730c",
+					"protocol": "http",
+					"host": [
+						"localhost"
+					],
+					"port": "8080",
+					"path": [
+						"pedidos",
+						"2a4b1f12-28b6-4e32-9e01-289217d1730c"
+					]
+				}
+			},
+			"response": [
+				{
+					"name": "Consultar Status de Pedido",
+					"originalRequest": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "http://localhost:8080/pedidos/2a4b1f12-28b6-4e32-9e01-289217d1730c",
+							"protocol": "http",
+							"host": [
+								"localhost"
+							],
+							"port": "8080",
+							"path": [
+								"pedidos",
+								"2a4b1f12-28b6-4e32-9e01-289217d1730c"
+							]
+						}
+					},
+					"status": "OK",
+					"code": 200,
+					"_postman_previewlanguage": "json",
+					"header": [
+						{
+							"key": "Content-Type",
+							"value": "application/json"
+						},
+						{
+							"key": "Transfer-Encoding",
+							"value": "chunked"
+						},
+						{
+							"key": "Date",
+							"value": "Wed, 03 Sep 2025 19:05:33 GMT"
+						},
+						{
+							"key": "Keep-Alive",
+							"value": "timeout=60"
+						},
+						{
+							"key": "Connection",
+							"value": "keep-alive"
+						}
+					],
+					"cookie": [],
+					"body": "\"PROCESSADO\""
+				}
+			]
+		}
+	]
+}
